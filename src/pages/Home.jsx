@@ -1,7 +1,5 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, FileDown, Award, Mic, GraduationCap, Sprout } from 'lucide-react';
-import portrait from '../assets/img/portrait.webp';
-import portraitSm from '../assets/img/portrait-sm.webp';
 import { profile } from '../data/profile.js';
 import { thesis, conference } from '../data/research.js';
 import { projects } from '../data/projects.js';
@@ -48,12 +46,10 @@ export default function Home() {
           <div className="relative mx-auto w-full max-w-[22rem] animate-fade-up [animation-delay:120ms] lg:max-w-none">
             <div className="relative overflow-hidden rounded-[2rem] border border-line bg-raised shadow-[0_30px_80px_-40px_rgb(var(--ink)/0.5)]">
               <img
-                src={portrait}
-                srcSet={`${portraitSm} 420w, ${portrait} 900w`}
-                sizes="(min-width: 1024px) 380px, 22rem"
+                src="/Aslam/Aslam_Profile.jpg"
                 alt="Portrait of Aslam Ansari"
-                width="900"
-                height="1124"
+                width="2880"
+                height="3313"
                 fetchpriority="high"
                 className="aspect-[4/5] w-full object-cover"
               />

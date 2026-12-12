@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, m } from 'motion/react';
 import { ChevronLeft, ChevronRight, X, Maximize2 } from 'lucide-react';
 
-// Screenshot gallery with an accessible lightbox (Esc, arrow keys, focus
+// Media gallery with an accessible lightbox (Esc, arrow keys, focus
 // returned to the thumbnail on close).
-export default function Gallery({ images, title }) {
+export default function Gallery({ images, title, layout = 'screenshots', itemLabel = 'screenshot' }) {
   const [index, setIndex] = useState(null);
   const lastTrigger = useRef(null);
   const closeRef = useRef(null);
@@ -50,24 +51,33 @@ export default function Gallery({ images, title }) {
 
   return (
     <>
-      <div className={`grid gap-3 ${rest.length ? 'md:grid-cols-[2fr_1fr]' : ''}`}>
-        <Thumb img={lead} i={0} onOpen={(e) => { lastTrigger.current = e.currentTarget; setIndex(0); }} large portrait={portrait(lead)} />
-        {rest.length > 0 && (
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-1">
-            {rest.slice(0, 3).map((img, i) => (
-              <Thumb key={img.src} img={img} i={i + 1} onOpen={(e) => { lastTrigger.current = e.currentTarget; setIndex(i + 1); }} portrait={portrait(img)} />
-            ))}
-          </div>
-        )}
-      </div>
+      {layout === 'evidence' ? (
+        <div className="grid gap-5 sm:grid-cols-2">
+          {images.map((img, i) => (
+            <Thumb key={img.src} img={img} onOpen={(e) => { lastTrigger.current = e.currentTarget; setIndex(i); }} showCaption />
+          ))}
+        </div>
+      ) : (
+        <div className={`grid gap-3 ${rest.length ? 'md:grid-cols-[2fr_1fr]' : ''}`}>
+          <Thumb img={lead} onOpen={(e) => { lastTrigger.current = e.currentTarget; setIndex(0); }} large portrait={portrait(lead)} />
+          {rest.length > 0 && (
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-1">
+              {rest.slice(0, 3).map((img, i) => (
+                <Thumb key={img.src} img={img} onOpen={(e) => { lastTrigger.current = e.currentTarget; setIndex(i + 1); }} portrait={portrait(img)} />
+              ))}
+            </div>
+          )}
+        </div>
+      )}
 
-      <AnimatePresence>
+      {/* Escape animated page/reveal containers so fixed bounds match the viewport. */}
+      {typeof document !== 'undefined' && createPortal(<AnimatePresence>
         {open && (
           <m.div
             ref={dialogRef}
             role="dialog"
             aria-modal="true"
-            aria-label={`${title} screenshot ${index + 1} of ${images.length}`}
+            aria-label={`${title} ${itemLabel} ${index + 1} of ${images.length}`}
             className="fixed inset-0 z-[90] flex flex-col bg-lightbox/95 p-4 backdrop-blur-sm sm:p-8"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -96,10 +106,10 @@ export default function Gallery({ images, title }) {
               />
               {images.length > 1 && (
                 <>
-                  <button type="button" onClick={(e) => { e.stopPropagation(); step(-1); }} className="absolute left-0 rounded-full bg-white/10 p-2 text-white hover:bg-white/20 dark:bg-raised dark:text-ink dark:hover:bg-line" aria-label="Previous screenshot">
+                  <button type="button" onClick={(e) => { e.stopPropagation(); step(-1); }} className="absolute left-0 rounded-full bg-white/10 p-2 text-white hover:bg-white/20 dark:bg-raised dark:text-ink dark:hover:bg-line" aria-label={`Previous ${itemLabel}`}>
                     <ChevronLeft className="h-6 w-6" />
                   </button>
-                  <button type="button" onClick={(e) => { e.stopPropagation(); step(1); }} className="absolute right-0 rounded-full bg-white/10 p-2 text-white hover:bg-white/20 dark:bg-raised dark:text-ink dark:hover:bg-line" aria-label="Next screenshot">
+                  <button type="button" onClick={(e) => { e.stopPropagation(); step(1); }} className="absolute right-0 rounded-full bg-white/10 p-2 text-white hover:bg-white/20 dark:bg-raised dark:text-ink dark:hover:bg-line" aria-label={`Next ${itemLabel}`}>
                     <ChevronRight className="h-6 w-6" />
                   </button>
                 </>
@@ -108,12 +118,12 @@ export default function Gallery({ images, title }) {
             {images[index].caption && <p className="mt-4 text-center text-sm text-white/80 dark:text-muted">{images[index].caption}</p>}
           </m.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>, document.body)}
     </>
   );
 }
 
-function Thumb({ img, onOpen, large, portrait }) {
+function Thumb({ img, onOpen, large, portrait, showCaption }) {
   return (
     <figure className="group">
       <button
@@ -124,18 +134,22 @@ function Thumb({ img, onOpen, large, portrait }) {
       >
         <img
           src={img.src}
+          srcSet={img.srcSet}
+          sizes={img.sizes}
+          width={img.width}
+          height={img.height}
           alt=""
-          loading={large ? 'eager' : 'lazy'}
+          loading={img.loading || (large ? 'eager' : 'lazy')}
           decoding="async"
-          className={`w-full transition-transform duration-500 group-hover:scale-[1.02] ${
-            large ? (portrait ? 'aspect-[4/3] object-cover object-center' : 'aspect-[16/9] object-cover object-top') : 'aspect-[16/10] object-cover object-top'
+          className={`h-auto w-full transition-transform duration-500 ${img.fit === 'contain' || img.fit === 'natural' ? '' : 'group-hover:scale-[1.02]'} ${
+            img.fit === 'natural' ? 'object-contain' : img.fit === 'contain' ? 'aspect-[4/3] object-contain' : large ? (portrait ? 'aspect-[4/3] object-cover object-center' : 'aspect-[16/9] object-cover object-top') : 'aspect-[16/10] object-cover object-top'
           }`}
         />
         <span className="absolute right-2 top-2 rounded-full bg-black/50 p-1.5 text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 dark:bg-canvas/80 dark:text-ink">
           <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
         </span>
       </button>
-      {large && img.caption && <figcaption className="mt-2 text-xs text-faint">{img.caption}</figcaption>}
+      {(large || showCaption) && img.caption && <figcaption className={`mt-2 text-xs text-faint ${showCaption ? 'leading-relaxed' : ''}`}>{img.caption}</figcaption>}
     </figure>
   );
 }

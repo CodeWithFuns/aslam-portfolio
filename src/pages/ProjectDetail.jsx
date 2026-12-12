@@ -4,11 +4,12 @@ import { projects, getProject } from '../data/projects.js';
 import { Section } from '../components/ui.jsx';
 import Gallery from '../components/Gallery.jsx';
 import ArchitectureDiagram from '../components/ArchitectureDiagram.jsx';
+import ProjectLogo from '../components/ProjectLogo.jsx';
 import NotFound from './NotFound.jsx';
 
-function Block({ label, title, children }) {
+function Block({ label, title, children, id }) {
   return (
-    <section className="reveal border-t border-line py-10 first:border-t-0 first:pt-0">
+    <section id={id} className="reveal border-t border-line py-10 first:border-t-0 first:pt-0">
       <div className="grid gap-4 md:grid-cols-[12rem_1fr] md:gap-10">
         <div>
           <p className="label">{label}</p>
@@ -41,7 +42,10 @@ export default function ProjectDetail() {
             Case study {String(i + 1).padStart(2, '0')} · {p.kind}
             {p.year ? ` · ${p.year}` : ''}
           </p>
-          <h1 className="mt-3 text-4xl font-medium leading-[1.06] sm:text-6xl">{p.title}</h1>
+          <div className="mt-3 flex flex-wrap items-center gap-5">
+            <h1 className="text-4xl font-medium leading-[1.06] sm:text-6xl">{p.title}</h1>
+            <ProjectLogo logo={p.logo} variant="detail" />
+          </div>
           <p className="mt-4 max-w-2xl animate-fade-up font-serif text-xl italic text-muted [animation-delay:100ms] sm:text-2xl">{p.tagline}</p>
           <div className="mt-8 flex animate-fade-up flex-wrap items-center gap-3 [animation-delay:140ms]">
             {p.highlight && (
@@ -73,6 +77,18 @@ export default function ProjectDetail() {
           <div>
             <Block label="Overview" title="The problem">
               <p className="text-lg leading-relaxed text-muted">{p.motivation}</p>
+              {p.fundingEvidence && (
+                <div id="funding" className="mt-6">
+                  <h3 className="font-serif text-xl font-medium">Team funding photographs</h3>
+                  <p className="mb-4 mt-2 text-sm leading-relaxed text-muted">{p.fundingEvidence.note}</p>
+                  <Gallery images={p.fundingEvidence.images} title={p.fundingEvidence.title} layout="evidence" itemLabel="photograph" />
+                </div>
+              )}
+              {p.presentationImages && (
+                <div className="mt-6">
+                  <Gallery images={p.presentationImages} title={`${p.title} project presentation`} itemLabel="photograph" />
+                </div>
+              )}
             </Block>
             <Block label="Approach" title="The solution">
               <p className="text-lg leading-relaxed text-muted">{p.solution}</p>
@@ -86,6 +102,12 @@ export default function ProjectDetail() {
                 </ul>
               )}
             </Block>
+            {p.walkthrough?.map((part) => (
+              <Block key={part.title} label={part.label} title={part.title}>
+                <p className="mb-5 leading-relaxed text-muted">{part.description}</p>
+                <Gallery images={part.images} title={`${p.title}: ${part.title}`} layout={part.images.length > 1 ? 'evidence' : 'screenshots'} />
+              </Block>
+            ))}
             {p.architecture && (
               <Block label="Technology" title="Project stack">
                 <ArchitectureDiagram architecture={p.architecture} />
@@ -116,6 +138,12 @@ export default function ProjectDetail() {
                     </li>
                   ))}
                 </ul>
+                {p.recognitionImages && (
+                  <div className="mt-6">
+                    <h3 className="mb-4 font-serif text-xl font-medium">Certificate and prize presentation</h3>
+                    <Gallery images={p.recognitionImages} title={`${p.title} recognition`} layout="evidence" itemLabel="photograph" />
+                  </div>
+                )}
               </Block>
             )}
             {p.learned && (

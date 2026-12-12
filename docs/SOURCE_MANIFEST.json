@@ -8,9 +8,14 @@
       "sha256": "24f3ceeeab16bf17ffae41808e4292b8385f7d5bef9210a1dd61fd1aa1a0685b"
     },
     {
+      "path": "docs/Branding_Funding_Update.md",
+      "bytes": 6861,
+      "sha256": "07fc2b97bd5105da9a9711b3ceecbd11dc0910eace076e4521b163da275ac713"
+    },
+    {
       "path": "docs/RELEASE.md",
-      "bytes": 3214,
-      "sha256": "19136e97c15ee289d64447b28051e0e99ef761de78dc8a06f42c0945e96f579a"
+      "bytes": 3497,
+      "sha256": "e94a47ff2c21992254c7985537827cc3b708772457bdb697953aabfe92fbb66c"
     },
     {
       "path": "index.html",
@@ -69,8 +74,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 2714,
-      "sha256": "130b2146c09bd9bd55b1f23c3cefb8f50bbf51fe06ce4aee9375156b3938b831"
+      "bytes": 3208,
+      "sha256": "78af764d1dd65d50d8d4ad053ea879ba580547f4c7b8918bb312752468300beb"
     },
     {
       "path": "scripts/prerender.mjs",
@@ -193,6 +198,41 @@
       "sha256": "889db50a5bb669d158c02b35020f715fe08b925f5a7e02e5e1e8f3f2dbc70bb6"
     },
     {
+      "path": "src/assets/img/prohori-funding-1-320.webp",
+      "bytes": 20302,
+      "sha256": "6fdd2e7bfb11c5c86589125583adec75780ff48d48d4b40a2f48089f80d7b7e5"
+    },
+    {
+      "path": "src/assets/img/prohori-funding-1.webp",
+      "bytes": 54600,
+      "sha256": "7188dba898d045ccf4191a0f255f0f9b586491eab5bda72b75c555e3ac45fd28"
+    },
+    {
+      "path": "src/assets/img/prohori-funding-2-320.webp",
+      "bytes": 21440,
+      "sha256": "0eebf90ba6c29f1c7c2d3a34a73fcafae091d056f2d25b98452663e58f07006c"
+    },
+    {
+      "path": "src/assets/img/prohori-funding-2.webp",
+      "bytes": 38610,
+      "sha256": "facb5b9a600844cf80bbeb97b6be68089963870c2eaadf0b6a0cd26d4ee1231e"
+    },
+    {
+      "path": "src/assets/img/prohori-logo-128.webp",
+      "bytes": 11998,
+      "sha256": "40289f554d98c2c0a4ea0a815bbfafa7ab124f6ae4a91986b1eac1d083472ac4"
+    },
+    {
+      "path": "src/assets/img/prohori-logo-256.webp",
+      "bytes": 29294,
+      "sha256": "6d27459d4970c49c6425d6e121d4564c5da36e322a8a0317d87933ed2bb60093"
+    },
+    {
+      "path": "src/assets/img/prohori-logo.webp",
+      "bytes": 58938,
+      "sha256": "ea5dc7064be7b896c36f3e394dff3975269da161e53eb4ed0f040d44e97689b9"
+    },
+    {
       "path": "src/assets/img/prohori-scanner.webp",
       "bytes": 16966,
       "sha256": "c74ba61cff57c9f492ae89cc7b67d4ee17c2ca5f540d567242e2264eb875f90a"
@@ -213,6 +253,11 @@
       "sha256": "b3d835ac336ea1d3a06f7621761102a474bf39009e6d11593f6d5bc1230a2f7d"
     },
     {
+      "path": "src/assets/img/truthlens-logo.webp",
+      "bytes": 4268,
+      "sha256": "16bfa4912742886aeb9cd48f1c3349329a0fc6329f34c436f208d83113bda470"
+    },
+    {
       "path": "src/components/ArchitectureDiagram.jsx",
       "bytes": 1251,
       "sha256": "16878347132be44ca1fd2a62668c4c92d76da61a0f80c99efb8f0b8ee2244cfa"
@@ -224,8 +269,8 @@
     },
     {
       "path": "src/components/Gallery.jsx",
-      "bytes": 6324,
-      "sha256": "526c8378e1a18fe5f3667e47c9281676b2e0e17690bb6f6b44c291ff336fa835"
+      "bytes": 7197,
+      "sha256": "05dec66f4791ccc5a38a95eec86f9f7eb4bf1048cf8a1b1e7e8e5be4c4c9a37f"
     },
     {
       "path": "src/components/Header.jsx",
@@ -244,8 +289,13 @@
     },
     {
       "path": "src/components/ProjectCard.jsx",
-      "bytes": 4282,
-      "sha256": "746069d1b575b2234f9b70610f478b6971ed6d908b5829ee045922ca61a997ac"
+      "bytes": 4476,
+      "sha256": "c0f47bf9b0e57289e010516b8609552d710757fa97a5f212192b25fb63e55d22"
+    },
+    {
+      "path": "src/components/ProjectLogo.jsx",
+      "bytes": 633,
+      "sha256": "efc3c6da526aed142904a62f89cb5e2cab197c94ac15200a5241125f5e6d7b68"
     },
     {
       "path": "src/components/Seo.jsx",
@@ -274,8 +324,8 @@
     },
     {
       "path": "src/data/activities.js",
-      "bytes": 6898,
-      "sha256": "13a6bebf5d8d0ddbc17b4afa0daad86b060fa49c7ffa592b57d39cd8f7abf253"
+      "bytes": 7050,
+      "sha256": "258fb3ecb6b4b024086e71eac2d097a80b53d2297354f83348da02682d482de0"
     },
     {
       "path": "src/data/graph.js",
@@ -288,9 +338,14 @@
       "sha256": "2a079b905815f4fe21bdf7c5ac80de755a0ccc1a94fb2cfe54da0510eed8429d"
     },
     {
+      "path": "src/data/projectMedia.js",
+      "bytes": 2116,
+      "sha256": "6b9b804f443e52ab8e69e415927f14d2cf5d2cee6549970082e6677a18f8bff9"
+    },
+    {
       "path": "src/data/projects.js",
-      "bytes": 11264,
-      "sha256": "31c00600a512adb14cd999fd58791d429cc8ca77bbe96ed267288a508f595125"
+      "bytes": 11437,
+      "sha256": "4e18478770dd76bf93e46661354f66ea5f1abd9bc35749ec48f339f15aa4f299"
     },
     {
       "path": "src/data/research.js",
@@ -334,8 +389,8 @@
     },
     {
       "path": "src/pages/Achievements.jsx",
-      "bytes": 3410,
-      "sha256": "1da8db66b7c45e27b1abbe0ac1b432f030f11518ca99a8d47f3ef6a93919ec0f"
+      "bytes": 4210,
+      "sha256": "b2e3ff5f421f90f8645cb37b4a668976d6a0a6ea80006824ec250027c4ba1722"
     },
     {
       "path": "src/pages/Contact.jsx",
@@ -359,8 +414,8 @@
     },
     {
       "path": "src/pages/ProjectDetail.jsx",
-      "bytes": 7479,
-      "sha256": "a11e9e516404aff237ad3addd7d0131b315f5ebdf2ef347b0008ff5b8e6b7297"
+      "bytes": 8216,
+      "sha256": "b2be0bd02eebc7e6b7a03822cbe2633232104a82ed64e70d59e753d135ad4b99"
     },
     {
       "path": "src/pages/Projects.jsx",

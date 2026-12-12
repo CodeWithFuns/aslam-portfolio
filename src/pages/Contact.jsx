@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Mail, Linkedin, Github, FileDown, Copy, Check, MapPin, ArrowUpRight } from 'lucide-react';
-import portraitSm from '../assets/img/portrait-sm.webp';
 import { profile, links } from '../data/profile.js';
 import { PageHero, Section } from '../components/ui.jsx';
 
@@ -51,7 +50,7 @@ export default function Contact() {
               </button>
             </div>
             <div className="mt-auto flex items-center gap-4 border-t border-line pt-8">
-              <img src={portraitSm} alt="" width="420" height="525" loading="lazy" className="h-14 w-14 rounded-full object-cover object-top" />
+              <img src="/Aslam/Aslam_Profile.jpg" alt="" width="2880" height="3313" loading="lazy" className="h-14 w-14 rounded-full object-cover object-top" />
               <div>
                 <p className="font-medium">{profile.name}</p>
                 <p className="flex items-center gap-1.5 text-sm text-muted">

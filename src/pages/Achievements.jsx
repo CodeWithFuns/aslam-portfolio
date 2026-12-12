@@ -55,6 +55,22 @@ export default function Achievements() {
                 <h2 className="mt-2 text-xl font-medium leading-snug">{a.title}</h2>
                 <p className="mt-1 text-sm text-muted">{a.org}</p>
                 <p className="mt-4 flex-1 text-sm leading-relaxed text-muted">{a.text}</p>
+                {a.evidence && (
+                  <figure className="mt-4 flex items-center gap-3">
+                    <img
+                      src={a.evidence.preview.preview}
+                      alt={a.evidence.preview.alt}
+                      width={320}
+                      height={240}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[4/3] h-auto w-28 shrink-0 rounded-lg border border-line bg-raised object-contain"
+                    />
+                    <figcaption className="text-xs leading-relaxed text-faint">
+                      {a.evidence.count} funding photographs in the case study. Payment details masked for privacy.
+                    </figcaption>
+                  </figure>
+                )}
                 <div className="mt-5 flex items-center justify-between gap-3">
                   {a.team ? (
                     <span className="inline-flex items-center gap-1.5 text-xs text-faint">

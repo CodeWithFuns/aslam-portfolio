@@ -1,5 +1,6 @@
 import presidentCard from '../assets/img/lead-president.webp';
 import vicePresidentCard from '../assets/img/lead-vice-president.webp';
+import { prohoriFunding } from './projectMedia.js';
 
 // Leadership, achievements, and the academic/professional journey.
 // Unconfirmed award contexts and dates are omitted pending owner evidence.
@@ -52,7 +53,8 @@ export const achievements = [
     title: 'Seed Funding: BDT 30,000',
     org: 'Prohori AI',
     text: 'Awarded to the team project Prohori AI, an AI-based rumor scanner for misinformation and fact verification.',
-    to: '/projects/prohori-ai',
+    to: '/projects/prohori-ai#funding',
+    evidence: { preview: prohoriFunding.images[0], count: prohoriFunding.images.length },
     team: true,
   },
   {

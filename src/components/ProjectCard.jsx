@@ -5,13 +5,13 @@ const cardImages = import.meta.glob('../assets/img/*-card-*.webp', { eager: true
 const cardNames = { 'prohori-ai': 'prohori-card', 'ai-movie-recommender': 'movie-results', 'bangla-chatbot-for-farmers': 'buli-robot', 'kucc-website': 'kucc-website' };
 const imageWidths = { 'prohori-ai': 845, 'ai-movie-recommender': 1600, 'bangla-chatbot-for-farmers': 1000, 'kucc-website': 1440 };
 
-// Card used on Home and Projects. The visual is the first original
-// screenshot when available, otherwise a typographic stack panel (no
-// fabricated imagery).
+// Cards use the supplied project logo when available, then a screenshot
+// or the existing typographic stack panel.
 export default function ProjectCard({ project, index, featured = false, eager = false }) {
-  const img = project.images[0];
+  const isLogo = Boolean(project.logo);
+  const img = project.logo || project.images[0];
   const name = cardNames[project.slug];
-  const srcSet = [480, 960].filter(width => width < imageWidths[project.slug]).map((width) => {
+  const srcSet = isLogo ? img.srcSet : [480, 960].filter(width => width < imageWidths[project.slug]).map((width) => {
     const src = cardImages[`../assets/img/${name}-card-${width}.webp`];
     return src ? `${src} ${width}w` : null;
   }).filter(Boolean).concat(img && name ? [`${img.src} ${imageWidths[project.slug]}w`] : []).join(', ');
@@ -23,11 +23,13 @@ export default function ProjectCard({ project, index, featured = false, eager = 
             src={img.src}
             srcSet={srcSet || undefined}
             sizes="(min-width: 1024px) 420px, (min-width: 768px) 50vw, 100vw"
-            alt=""
+            alt={isLogo ? img.alt : ''}
+            width={img.width}
+            height={img.height}
             loading={eager ? 'eager' : 'lazy'}
             fetchpriority={eager ? 'high' : undefined}
             decoding="async"
-            className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] ${/buli|robot/.test(img.src) ? 'object-[50%_35%]' : 'object-top'}`}
+            className={`h-full w-full transition-transform duration-700 group-hover:scale-[1.03] ${isLogo ? 'object-contain px-6 pb-6 pt-12' : `object-cover ${/buli|robot/.test(img.src) ? 'object-[50%_35%]' : 'object-top'}`}`}
           />
         ) : (
           <div className="grid-paper flex h-full flex-col justify-between p-5">
@@ -53,11 +55,13 @@ export default function ProjectCard({ project, index, featured = false, eager = 
           {project.kind}
           {project.year ? ` · ${project.year}` : ''}
         </p>
-        <h3 className="mt-2 text-2xl font-medium leading-tight">
-          <Link to={`/projects/${project.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none">
-            {project.title}
-          </Link>
-        </h3>
+        <div className="mt-2 flex items-center justify-between gap-3">
+          <h3 className="min-w-0 text-2xl font-medium leading-tight">
+            <Link to={`/projects/${project.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none">
+              {project.title}
+            </Link>
+          </h3>
+        </div>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{project.summary}</p>
         <div className="mt-5 flex items-center justify-between gap-3">
           <ul className="flex flex-wrap gap-1.5" aria-label="Categories">
