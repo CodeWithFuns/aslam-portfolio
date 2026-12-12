@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dist-ssr/
+.vite/
+.audit/
+.netlify/
+.env
+.env.*
+*.log
+reference_documents/
+release_clean/
+# Only reviewed, optimized assets belong in this source snapshot.
+src/assets/projects/
+src/assets/Extra_Activities/
+src/assets/*.jpg
+src/assets/*.jpeg
+src/assets/*.png

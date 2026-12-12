@@ -1,0 +1,391 @@
+{
+  "algorithm": "SHA-256",
+  "selfExcluded": "docs/SOURCE_MANIFEST.json",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 277,
+      "sha256": "24f3ceeeab16bf17ffae41808e4292b8385f7d5bef9210a1dd61fd1aa1a0685b"
+    },
+    {
+      "path": "docs/RELEASE.md",
+      "bytes": 3214,
+      "sha256": "19136e97c15ee289d64447b28051e0e99ef761de78dc8a06f42c0945e96f579a"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1123,
+      "sha256": "daf4a2639a8c91332a3e4038ef0f96948afc542fae94ad2b93b5516c1429b381"
+    },
+    {
+      "path": "netlify.toml",
+      "bytes": 615,
+      "sha256": "3ce5b007ca3edac217cf67017c69976357a426b8c2d3eaeec4374fe2e430a55f"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 73909,
+      "sha256": "b673efbfc9437b6e8bd02fec0f0a9a98253e4896d09dcce1e5fc05f2dfd29f88"
+    },
+    {
+      "path": "package.json",
+      "bytes": 793,
+      "sha256": "32be318250ad32dc5194ceb65f6fd3f9c1c974f60fd73a8841b7b8bf687e3a3d"
+    },
+    {
+      "path": "postcss.config.js",
+      "bytes": 68,
+      "sha256": "0eb6e36c5142ff5311d4365c69c50aef956ceacdac9b1473c43dcc756f4325bb"
+    },
+    {
+      "path": "public/apple-touch-icon.png",
+      "bytes": 2288,
+      "sha256": "d24320842d021bfdc483b904b749d6506fee1da57c03043b7eb81e9f9dc6f6da"
+    },
+    {
+      "path": "public/Aslam_Ansari_CV.pdf",
+      "bytes": 201463,
+      "sha256": "41ff565ad4489195e2e3d83489ff83651942be2db4380c998bf2ffcdd910253e"
+    },
+    {
+      "path": "public/favicon.ico",
+      "bytes": 2566,
+      "sha256": "5c562393e0d88ac625153977fbb38fde9d303c501562b634cc0a6f1cb7eb5fec"
+    },
+    {
+      "path": "public/favicon.svg",
+      "bytes": 375,
+      "sha256": "ed0d7a71fee4c1fdface110d48c12a285db794c6b315d25edc0a2f34543a1592"
+    },
+    {
+      "path": "public/og-image.jpg",
+      "bytes": 113269,
+      "sha256": "8661851131b36959b804a590b08bbc2b2b9e3058646a1f4b931e5d080506d23c"
+    },
+    {
+      "path": "public/robots.txt",
+      "bytes": 77,
+      "sha256": "70a58acd01e6023ec17d23b235b038825d04fd0dde6a9f0ce2f6e0a543e546a4"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2714,
+      "sha256": "130b2146c09bd9bd55b1f23c3cefb8f50bbf51fe06ce4aee9375156b3938b831"
+    },
+    {
+      "path": "scripts/prerender.mjs",
+      "bytes": 4511,
+      "sha256": "861dc0c588da905aa6b2abbba770387bf6c675e4e3e8e7c3b913770ae667c773"
+    },
+    {
+      "path": "src/App.jsx",
+      "bytes": 1253,
+      "sha256": "354e2aaa9489e6e7fe14c88bf4daad976f4a8a69cd5034ee9095420bc265f3c7"
+    },
+    {
+      "path": "src/assets/img/buli-robot-2.webp",
+      "bytes": 56516,
+      "sha256": "a75f4065c9978d80de2cbb593195a96667817364b3cd0c538342edf4ab2aece9"
+    },
+    {
+      "path": "src/assets/img/buli-robot-3.webp",
+      "bytes": 16046,
+      "sha256": "e1248c4ed6fd573d546fa93a0d412760765af024416586b2a41e4e0c3b8bcf7f"
+    },
+    {
+      "path": "src/assets/img/buli-robot-card-480.webp",
+      "bytes": 16060,
+      "sha256": "f2be5c42ae83cd603327c8b7530f5e0d9e3c3e1cd7f0e41302551eadc24f132b"
+    },
+    {
+      "path": "src/assets/img/buli-robot-card-960.webp",
+      "bytes": 49936,
+      "sha256": "b447be492ff37217b627a53ad6982f2c9cac7ab2fdfdd2e871b9621b670e437f"
+    },
+    {
+      "path": "src/assets/img/buli-robot.webp",
+      "bytes": 53116,
+      "sha256": "40ba514002aef88dbdfcdbeda1f2063ccdf41602aee4feff83853481373b9f37"
+    },
+    {
+      "path": "src/assets/img/calc-1.webp",
+      "bytes": 4418,
+      "sha256": "1fbc712bd90f143682cfd3d74b9f4724ee187c7db0cdd009a6c2c7aadb4aeea6"
+    },
+    {
+      "path": "src/assets/img/calc-2.webp",
+      "bytes": 5078,
+      "sha256": "d25e93234d705fbed197087b0d3cdf0e907cbd77f7c80bd6ea74cf11ee959f7f"
+    },
+    {
+      "path": "src/assets/img/kucc-website-card-480.webp",
+      "bytes": 19984,
+      "sha256": "155998a19e212acdbb18e1973a0c455d5638fbf868b3a7198af93bac2018d9e4"
+    },
+    {
+      "path": "src/assets/img/kucc-website-card-960.webp",
+      "bytes": 53144,
+      "sha256": "643996af5344d9170f2c899363fb770fd594ebb7078c35db222d6873a2a54c50"
+    },
+    {
+      "path": "src/assets/img/kucc-website.webp",
+      "bytes": 92066,
+      "sha256": "cfff680416b33680cf3f78688e4a3c5bbcb59185ef19b2108b05506ae7f6511a"
+    },
+    {
+      "path": "src/assets/img/lead-president.webp",
+      "bytes": 24398,
+      "sha256": "e2ff427c442fa0e87e134807176ba406fa273cf5f6809d908ca7bbefb19186bd"
+    },
+    {
+      "path": "src/assets/img/lead-vice-president.webp",
+      "bytes": 24976,
+      "sha256": "c5243694695206669c7cf45ab48c051ed42123c94a42c54b3e2691e11e5f1962"
+    },
+    {
+      "path": "src/assets/img/movie-2.webp",
+      "bytes": 75726,
+      "sha256": "8601402727fac6fe6dce309ca00fd5c24ac3c722fa97370bf3f63c29c05e3122"
+    },
+    {
+      "path": "src/assets/img/movie-3.webp",
+      "bytes": 96698,
+      "sha256": "ec3532ff91e449f766d9596829f796bb22d6d5f76f25551751203a96022cc7c8"
+    },
+    {
+      "path": "src/assets/img/movie-4.webp",
+      "bytes": 72416,
+      "sha256": "9fa654ce66dfc8a41e4dd8e455b09d93c96efb04c0d023c93bcca7c515f5834e"
+    },
+    {
+      "path": "src/assets/img/movie-results-card-480.webp",
+      "bytes": 17742,
+      "sha256": "b6b9b101a49c823bced74f72feaa1bd03bb7a3f310b816222fbe3696dd066d95"
+    },
+    {
+      "path": "src/assets/img/movie-results-card-960.webp",
+      "bytes": 49902,
+      "sha256": "c5764ca7f200750d36b289b57df9eb7d26f2ff4a9eb84234493fb0709fa9183a"
+    },
+    {
+      "path": "src/assets/img/movie-results.webp",
+      "bytes": 96100,
+      "sha256": "4f40a7cdf38a3081af89b9cadb3e76fc43b64567137849a34b22c7f0fef35f3d"
+    },
+    {
+      "path": "src/assets/img/portrait-sm.webp",
+      "bytes": 24412,
+      "sha256": "b541a170836168ca2d76a17b12dc3f398ab8eee3a863ce50593e9177dc103b46"
+    },
+    {
+      "path": "src/assets/img/portrait.webp",
+      "bytes": 102998,
+      "sha256": "85d33a9d8b4a4fcb49a8a75bb9b5c3512346bd9fbcdd9696661c8115f9d4937d"
+    },
+    {
+      "path": "src/assets/img/prohori-card-card-480.webp",
+      "bytes": 5266,
+      "sha256": "bfddbc9e13c72a0d238b1e6b049a905f6781dcb26584c6feb8586b9000914334"
+    },
+    {
+      "path": "src/assets/img/prohori-card.webp",
+      "bytes": 11166,
+      "sha256": "889db50a5bb669d158c02b35020f715fe08b925f5a7e02e5e1e8f3f2dbc70bb6"
+    },
+    {
+      "path": "src/assets/img/prohori-scanner.webp",
+      "bytes": 16966,
+      "sha256": "c74ba61cff57c9f492ae89cc7b67d4ee17c2ca5f540d567242e2264eb875f90a"
+    },
+    {
+      "path": "src/assets/img/quiz-1.webp",
+      "bytes": 4816,
+      "sha256": "809698fe4fd2c9c2ef0e088aacc9fe95a96d867135d545f4246d82748c7a85a5"
+    },
+    {
+      "path": "src/assets/img/quiz-2.webp",
+      "bytes": 22936,
+      "sha256": "560cee905350901d95318122d08dbe3157cd9e63ccd1d689652b8ea79a1a7e15"
+    },
+    {
+      "path": "src/assets/img/speaking.webp",
+      "bytes": 57368,
+      "sha256": "b3d835ac336ea1d3a06f7621761102a474bf39009e6d11593f6d5bc1230a2f7d"
+    },
+    {
+      "path": "src/components/ArchitectureDiagram.jsx",
+      "bytes": 1251,
+      "sha256": "16878347132be44ca1fd2a62668c4c92d76da61a0f80c99efb8f0b8ee2244cfa"
+    },
+    {
+      "path": "src/components/Footer.jsx",
+      "bytes": 2906,
+      "sha256": "7de3576a12dc7141bcfabea8d24b6a651ef2a5b35d46d2b5673eb00a15fc3976"
+    },
+    {
+      "path": "src/components/Gallery.jsx",
+      "bytes": 6324,
+      "sha256": "526c8378e1a18fe5f3667e47c9281676b2e0e17690bb6f6b44c291ff336fa835"
+    },
+    {
+      "path": "src/components/Header.jsx",
+      "bytes": 8199,
+      "sha256": "1b4ace933d6f1a142445ffa0cc78695b9df149838b2a14f65600617872da55e1"
+    },
+    {
+      "path": "src/components/KnowledgeGraph.jsx",
+      "bytes": 10956,
+      "sha256": "3fd2870c3cc2896d56b2d93c2c98e6d1e3b793b66938194f1d1a7b12ea8ae9bb"
+    },
+    {
+      "path": "src/components/Layout.jsx",
+      "bytes": 2340,
+      "sha256": "d86d36924a5993b18ece9a35c1e71b6313a162205dab2ec1fcf65e5e467e9da7"
+    },
+    {
+      "path": "src/components/ProjectCard.jsx",
+      "bytes": 4282,
+      "sha256": "746069d1b575b2234f9b70610f478b6971ed6d908b5829ee045922ca61a997ac"
+    },
+    {
+      "path": "src/components/Seo.jsx",
+      "bytes": 2171,
+      "sha256": "84392bcd6b8a18a19edf467bd8ab06014135a0c45318094872031f0a3ade6ad4"
+    },
+    {
+      "path": "src/components/StudyPipeline.jsx",
+      "bytes": 4728,
+      "sha256": "f94601f1d5a61a964f4e692af1dcced22d6359ebe46619ef864e2ec719062488"
+    },
+    {
+      "path": "src/components/ThemeToggle.jsx",
+      "bytes": 1813,
+      "sha256": "de6cfd1a88008ff3641266f15fbb1661bdc1a3f1810dedfa600f452e7f61d79e"
+    },
+    {
+      "path": "src/components/Timeline.jsx",
+      "bytes": 2540,
+      "sha256": "4d05adfb93cae13ff3b570dbb574a5ba362bf4e9a2f40fd69d7d572392b1c512"
+    },
+    {
+      "path": "src/components/ui.jsx",
+      "bytes": 3205,
+      "sha256": "6258880b8b18e496ade2d49bb43c370b07d28021dc0d86b7a21a003e14faff4e"
+    },
+    {
+      "path": "src/data/activities.js",
+      "bytes": 6898,
+      "sha256": "13a6bebf5d8d0ddbc17b4afa0daad86b060fa49c7ffa592b57d39cd8f7abf253"
+    },
+    {
+      "path": "src/data/graph.js",
+      "bytes": 5170,
+      "sha256": "ce6844d68b62722350c40c947daf5e2b0c35ca5c9eb6ff2ebff110e26aecc8cf"
+    },
+    {
+      "path": "src/data/profile.js",
+      "bytes": 2997,
+      "sha256": "2a079b905815f4fe21bdf7c5ac80de755a0ccc1a94fb2cfe54da0510eed8429d"
+    },
+    {
+      "path": "src/data/projects.js",
+      "bytes": 11264,
+      "sha256": "31c00600a512adb14cd999fd58791d429cc8ca77bbe96ed267288a508f595125"
+    },
+    {
+      "path": "src/data/research.js",
+      "bytes": 5624,
+      "sha256": "a76dfff25a9d31087a102c64b2e8794b570eeb208fbd1b4fe41a36be14990214"
+    },
+    {
+      "path": "src/data/seo.js",
+      "bytes": 4205,
+      "sha256": "ac7ea4d92e38681f1ac4b1a3623f7cf5976f2dbed49ae59fac2bab38036b039b"
+    },
+    {
+      "path": "src/entry-server.jsx",
+      "bytes": 569,
+      "sha256": "38a09b63e5c594252c95a146b23050032126a7b9922b05cc5a62c638174c4372"
+    },
+    {
+      "path": "src/index.css",
+      "bytes": 4250,
+      "sha256": "8a0f32b3f1db0710f9c1a5d89641da25c8a6faf267535e244635045ea329fe93"
+    },
+    {
+      "path": "src/lib/motion-features.js",
+      "bytes": 138,
+      "sha256": "d1b38b365e5b5f29108908b20e695adaf3f72baf3a49e67267f11e8fd5cc4a97"
+    },
+    {
+      "path": "src/lib/MotionProvider.jsx",
+      "bytes": 548,
+      "sha256": "29a17bd6138417444b054c273db44d785196977c4c3763d28bafccd0d3f241e5"
+    },
+    {
+      "path": "src/main.jsx",
+      "bytes": 578,
+      "sha256": "c1059b7b48aab34cc86988927ca2143d4236e3f171ca4ec1fb698ee0d08211a3"
+    },
+    {
+      "path": "src/pages/About.jsx",
+      "bytes": 6667,
+      "sha256": "0f11bb2c6c8187b165b2726699413ab71abba3d2928316b7080b1df638a9f269"
+    },
+    {
+      "path": "src/pages/Achievements.jsx",
+      "bytes": 3410,
+      "sha256": "1da8db66b7c45e27b1abbe0ac1b432f030f11518ca99a8d47f3ef6a93919ec0f"
+    },
+    {
+      "path": "src/pages/Contact.jsx",
+      "bytes": 5149,
+      "sha256": "d1140b7d3706213380a1038eab85cd22b42336460491aa09e110e263e3b1d06c"
+    },
+    {
+      "path": "src/pages/Home.jsx",
+      "bytes": 9672,
+      "sha256": "7497d167c772605c793eb9fb09f8e2c8e9a2f724f493c13965c87d5e4cc4b1c8"
+    },
+    {
+      "path": "src/pages/Leadership.jsx",
+      "bytes": 4688,
+      "sha256": "ff7d51c97cae10104296f6e27825eb5b38dd1223aa8aaf5984ca7c3717e9da62"
+    },
+    {
+      "path": "src/pages/NotFound.jsx",
+      "bytes": 672,
+      "sha256": "62f97eb26d138b4a709406eca8d324ae0d9b229a37d61aad3612e6ce57f5b2b3"
+    },
+    {
+      "path": "src/pages/ProjectDetail.jsx",
+      "bytes": 7479,
+      "sha256": "a11e9e516404aff237ad3addd7d0131b315f5ebdf2ef347b0008ff5b8e6b7297"
+    },
+    {
+      "path": "src/pages/Projects.jsx",
+      "bytes": 4442,
+      "sha256": "4dd1ba5c3d0d056a32c46d78989e647160a4d2001f9276f2d553e0e388cf617c"
+    },
+    {
+      "path": "src/pages/Research.jsx",
+      "bytes": 9885,
+      "sha256": "ba0cd188625cc83ffba85b8ce935ab285b1fffa34824c99423ac278de8b31402"
+    },
+    {
+      "path": "src/styles/fonts.css",
+      "bytes": 4821,
+      "sha256": "f2bcfd0a7505690536ee12517caa6458771e8a0493a49c6866f42e8f8d6d4944"
+    },
+    {
+      "path": "tailwind.config.js",
+      "bytes": 1615,
+      "sha256": "d59383633945606cdf0d9fd74bdefc2688433ea597e01bb356cbe9d86f4f2557"
+    },
+    {
+      "path": "vite.config.mjs",
+      "bytes": 2490,
+      "sha256": "c3d3d5641225a1c4978318cc44316ae37a89c43f1ff47dd649d8a76d9c8b3039"
+    }
+  ]
+}

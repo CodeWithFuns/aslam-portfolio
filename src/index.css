@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+   Design tokens. Values are space-separated RGB so Tailwind can apply
+   opacity (bg-accent/10). Text tokens meet WCAG AA on their surfaces.
+   ------------------------------------------------------------------ */
+@layer base {
+  :root {
+    color-scheme: light;
+    --canvas: 246 247 249;
+    --surface: 255 255 255;
+    --raised: 238 241 245;
+    --line: 222 227 234;
+    --ink: 11 19 36;
+    --muted: 71 85 105;
+    --faint: 91 102 120;
+    --accent: 15 118 110;
+    --accent-ink: 255 255 255;
+    --accent-soft: 214 240 236;
+    --card: var(--surface);
+    --overlay: 7 13 26;
+    --lightbox: 5 9 18;
+    --kg-research: 0 137 123;
+    --kg-project: 37 125 224;
+    --kg-skill: 224 102 42;
+  }
+  .dark {
+    color-scheme: dark;
+    --canvas: 18 20 23;
+    --surface: 24 27 32;
+    --raised: 28 32 37;
+    --line: 45 51 59;
+    --ink: 241 245 249;
+    --muted: 161 161 170;
+    --faint: 144 144 153;
+    --accent: 94 234 212;
+    --accent-ink: var(--canvas);
+    --accent-soft: var(--raised);
+    --card: var(--raised);
+    --overlay: var(--canvas);
+    --lightbox: var(--canvas);
+    /* Keep de-emphasized graph content readable on graphite surfaces. */
+    --kg-node-dim-opacity: 0.72;
+    --kg-edge-dim-opacity: 0.95;
+    --kg-research: 43 179 163;
+    --kg-project: 75 147 238;
+    --kg-skill: 231 102 36;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  ::selection {
+    background: rgb(var(--accent) / 0.25);
+  }
+  h1, h2, h3 {
+    @apply font-serif text-ink;
+
+    letter-spacing: -0.015em;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  img {
+    @apply max-w-full;
+  }
+}
+
+@layer components {
+  .label {
+    @apply font-mono text-[0.7rem] uppercase tracking-label text-faint;
+  }
+  .card {
+    @apply rounded-2xl border border-line;
+    background-color: rgb(var(--card));
+  }
+  .card-hover {
+    @apply transition duration-300 ease-out hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-[0_12px_40px_-20px_rgb(var(--ink)/0.35)];
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-raised/60 px-2.5 py-1 font-mono text-[0.7rem] text-muted;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition duration-200;
+  }
+  .btn-primary {
+    @apply btn bg-ink text-canvas hover:bg-accent hover:text-accent-ink;
+  }
+  .btn-ghost {
+    @apply btn border border-line text-ink hover:border-accent hover:text-accent;
+  }
+  .link {
+    @apply text-accent underline decoration-accent/30 underline-offset-4 transition hover:decoration-accent;
+  }
+  .prose-body p + p {
+    @apply mt-4;
+  }
+  /* Faint lab-notebook grid used behind the hero and diagrams */
+  .grid-paper {
+    background-image:
+      linear-gradient(rgb(var(--line) / 0.55) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--line) / 0.55) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}
+
+/* Scroll reveal: only hides content when JS is running (html.js), so the
+   prerendered HTML is fully readable without JavaScript. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.page-enter {
+  animation: fade-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+  body { background: white; color: black; }
+}
